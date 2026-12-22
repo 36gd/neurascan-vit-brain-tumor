@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NeuraScan UI Demo</title><style>body{font-family:system-ui;background:#0b1220;color:#e5e7eb;margin:20px}.badge{background:#f59e0b;color:#111;padding:4px 8px;border-radius:6px;font-weight:700}.bar{height:22px;background:#1e293b;margin:6px 0}.fill{height:100%}</style></head><body>
+<h1>NeuraScan (ViT-B/16) <span class=badge>Interactive UI Demo — Simulated Probabilities</span></h1>
+<p><strong>For educational/demo purposes only — not a medical diagnosis.</strong> No real MRI or trained model runs in this browser demo.</p>
+<label>Sample MRI selector <select id=s><option>Sample A</option><option>Sample B</option><option>Sample C</option></select></label>
+<div id=bars></div><script>
+const data=[[62,18,12,8],[15,58,17,10],[8,10,74,8]],names=['glioma','meningioma','no tumor','pituitary'],cols=['#FF4757','#FFA502','#2ED573','#1E90FF'];
+function render(){const v=data[document.getElementById('s').selectedIndex];document.getElementById('bars').innerHTML=names.map((n,i)=>`<p>${n}: ${v[i]}% (simulated)</p><div class=bar><div class=fill style="width:${v[i]}%;background:${cols[i]}"></div></div>`).join('');}
+document.getElementById('s').onchange=render;render();</script></body></html>
